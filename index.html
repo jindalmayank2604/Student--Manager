@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Student Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="site-page">
+    <header class="app-nav">
+      <a class="brand" href="index.html" aria-label="Smart Student Planner home">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">Smart Student Planner</span>
+      </a>
+
+      <button class="menu-button" id="menuButton" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="login.html">Login</a>
+        <a href="tracker.html">Tracker</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle night mode">☾</button>
+    </header>
+
+    <main>
+      <section class="home-hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-inner">
+          <p class="eyebrow">Study planning made calmer</p>
+          <h1>Smart Student Planner</h1>
+          <p class="hero-copy">
+            Organize assignments, exams, deadlines, and personal goals in one responsive dashboard built for daily
+            student routines.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="login.html">Start planning</a>
+            <a class="secondary-action" href="tracker.html">Open tracker</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="section-heading">
+          <p class="eyebrow">About the app</p>
+          <h2>A practical planner for academic work, personal goals, and deadline clarity.</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon">01</span>
+            <h3>Task Management</h3>
+            <p>Add, update, complete, and delete tasks with categories for assignments, exams, goals, and personal work.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">02</span>
+            <h3>Cloud Sync</h3>
+            <p>Authenticated and guest users store planner data under their own Firebase user path to keep records separate.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">03</span>
+            <h3>Offline Fallback</h3>
+            <p>If the cloud is unavailable, changes are stored locally and synced automatically when connectivity returns.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tracker - Smart Student Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="tracker-page">
+    <header class="app-nav">
+      <a class="brand" href="index.html" aria-label="Smart Student Planner home">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">Smart Student Planner</span>
+      </a>
+
+      <button class="menu-button" id="menuButton" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="login.html">Login</a>
+        <a class="active" href="tracker.html">Tracker</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle night mode">☾</button>
+    </header>
+
+    <main class="tracker-shell">
+      <section class="tracker-heading">
+        <div>
+          <p class="eyebrow">Daily academic command center</p>
+          <h1>Task Tracker</h1>
+          <p class="hero-copy">Manage assignments, exams, goals, and personal study tasks with cloud sync and local fallback.</p>
+        </div>
+        <div class="sync-panel">
+          <span id="userBadge">Loading user</span>
+          <strong id="syncStatus">Preparing tracker</strong>
+          <button class="small-button" id="signOutButton" type="button">Sign out</button>
+        </div>
+      </section>
+
+      <section class="planner-layout">
+        <form class="task-form" id="taskForm" novalidate>
+          <h2 id="formTitle">Add task</h2>
+
+          <label class="field light-field">
+            <span>Task name</span>
+            <input id="taskTitle" type="text" placeholder="Finish physics assignment" required />
+          </label>
+
+          <div class="form-grid">
+            <label class="field light-field">
+              <span>Type</span>
+              <select id="taskType">
+                <option value="Assignment">Assignment</option>
+                <option value="Exam">Exam</option>
+                <option value="Goal">Goal</option>
+                <option value="Personal">Personal</option>
+              </select>
+            </label>
+
+            <label class="field light-field">
+              <span>Deadline date & time</span>
+              <input id="taskDeadline" type="datetime-local" required />
+            </label>
+          </div>
+
+          <label class="field light-field">
+            <span>Notes</span>
+            <textarea id="taskNotes" rows="4" placeholder="Chapter, topic, or reminder"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="form-button" type="submit">Save task</button>
+            <button class="ghost-button cancel-edit hidden" id="cancelEditButton" type="button">Cancel edit</button>
+          </div>
+          <p class="status-message tracker-message" id="taskMessage" aria-live="polite"></p>
+        </form>
+
+        <section class="task-board" aria-labelledby="tasksTitle">
+          <div class="board-header">
+            <div>
+              <p class="eyebrow">My work</p>
+              <h2 id="tasksTitle">Tasks</h2>
+            </div>
+            <div class="board-stats">
+              <div>
+                <strong id="totalCount">0</strong>
+                <span>Total</span>
+              </div>
+              <div>
+                <strong id="completedCount">0</strong>
+                <span>Done</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-tabs" aria-label="Task filters">
+            <button class="filter-button active" type="button" data-filter="all">All</button>
+            <button class="filter-button" type="button" data-filter="active">Active</button>
+            <button class="filter-button" type="button" data-filter="completed">Done</button>
+          </div>
+
+          <ul class="task-list" id="taskList" aria-live="polite"></ul>
+          <p class="empty-state" id="emptyState">No tasks yet. Add your first study task to begin.</p>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="firebase-service.js"></script>
+    <script src="script.js"></script>
+    <script src="tracker.js"></script>
+  </body>
+</html>

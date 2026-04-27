@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Smart Student Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-background" aria-hidden="true"></div>
+
+    <header class="app-nav auth-nav">
+      <a class="brand" href="index.html" aria-label="Smart Student Planner home">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">Smart Student Planner</span>
+      </a>
+
+      <button class="menu-button" id="menuButton" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a class="active" href="login.html">Login</a>
+        <a href="tracker.html">Tracker</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle night mode">☾</button>
+    </header>
+
+    <main class="auth-shell">
+      <section class="auth-card" aria-labelledby="authTitle">
+        <div class="brand-mark auth-brand">S</div>
+        <p class="eyebrow">Welcome</p>
+        <h1 id="authTitle">Enter your planner</h1>
+        <p class="support-copy">Log in, create an account, or continue as a guest to start tracking tasks.</p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button class="auth-tab active" type="button" data-auth-tab="login">Login</button>
+          <button class="auth-tab" type="button" data-auth-tab="signup">Sign up</button>
+        </div>
+
+        <form class="auth-form active" id="loginForm" data-mode="login" novalidate>
+          <label class="field">
+            <span>Email</span>
+            <input id="loginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input
+              id="loginPassword"
+              name="password"
+              type="password"
+              placeholder="Enter password"
+              autocomplete="current-password"
+              required
+            />
+          </label>
+
+          <button class="form-button" type="submit">Login</button>
+        </form>
+
+        <form class="auth-form" id="signupForm" data-mode="signup" novalidate>
+          <label class="field">
+            <span>Full name</span>
+            <input id="signupName" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+          </label>
+
+          <label class="field">
+            <span>Email</span>
+            <input id="signupEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input
+              id="signupPassword"
+              name="password"
+              type="password"
+              placeholder="Create password"
+              autocomplete="new-password"
+              minlength="6"
+              required
+            />
+          </label>
+
+          <button class="form-button" type="submit">Create account</button>
+        </form>
+
+        <button class="guest-button" id="guestButton" type="button">Continue as guest</button>
+        <p class="status-message" id="statusMessage" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="firebase-service.js"></script>
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>
